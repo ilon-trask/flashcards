@@ -1,11 +1,20 @@
-import { Component } from '@angular/core';
-
+import { Component, inject, signal } from '@angular/core';
+import { InputTextModule } from 'primeng/inputtext';
+import { CardModule } from 'primeng/card';
+import { ButtonModule } from 'primeng/button';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-set',
-  imports: [],
+  imports: [CardModule, InputTextModule, ButtonModule],
   templateUrl: './set.html',
-  styleUrl: './set.css'
+  styleUrl: './set.css',
 })
 export class Set {
-
+  router = inject(Router);
+  isEditing = signal(false);
+  cards = [
+    { term: 'Card 1', definition: 'def 1', id: 1 },
+    { term: 'Card 1', definition: 'def 2', id: 2 },
+    { term: 'Card 1', definition: 'def 3', id: 3 },
+  ];
 }

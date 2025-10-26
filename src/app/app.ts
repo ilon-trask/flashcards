@@ -5,8 +5,11 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink],
-  // templateUrl: './app.html',
-  template: ` <router-outlet /> `,
+  template: `
+  <div class="max-w-7xl mx-auto p-4">
+    <router-outlet />
+  </div> 
+  `,
   styleUrl: './app.css',
 })
 export class App {
