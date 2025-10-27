@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, Signal, signal, ViewChild } from '@angular/core';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
-import { Event, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Menu } from 'primeng/menu';
 import { MenuItem, MenuItemCommandEvent } from 'primeng/api';
 import { SetDialog } from '../../components/set-dialog/set-dialog';
