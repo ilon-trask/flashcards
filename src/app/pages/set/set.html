@@ -1,22 +1,18 @@
 <div class="flex justify-between items-center">
   <p-button (click)="router.navigate(['sets'])">back</p-button>
-  <p>sets name {{isEditing}}</p>
+  <p>sets name</p>
   <div class="flex gap-2">
+    @if (isEditing()){
+    <p-button (click)="isEditing.set(false)">Save</p-button>
+    <p-button (click)="isEditing.set(false)">Cancel</p-button>
+    }@else{
     <p-button (click)="isEditing.set(true)">Edit</p-button>
-    <p-button>Learn</p-button>
+    <p-button (click)="router.navigate(['set', '2', 'learn'])">Learn</p-button>
+    }
   </div>
 </div>
-
 <div class="mt-4 flex flex-col gap-2">
-  @for (card of cards; track card.id; let i = $index) {
-  <p-card>
-    <p>{{ i + 1 }}</p>
-    <div class="flex gap-4 mt-1">
-      <h3 class="w-full">{{ card.term }}</h3>
-      <h3 class="w-full">{{ card.definition }}</h3>
-    </div>
-  </p-card>
-  } @for (card of cards; track card.id; let i = $index) {
+  @if (isEditing()) { @for (card of cards; track card.id; let i = $index) {
   <p-card>
     <p>{{ i + 1 }}</p>
     <div class="flex gap-4 mt-1">
@@ -28,4 +24,19 @@
   <p-card class="cursor-pointer">
     <p>Add new card</p>
   </p-card>
+  <div class="grid grid-cols-2 gap-2 **:w-full!">
+    <p-button (click)="isEditing.set(true)">Edit</p-button>
+    <p-button (click)="router.navigate(['set', '2', 'learn'])">Learn</p-button>
+  </div>
+
+  }@else{@for (card of cards; track card.id; let i = $index) {
+  <p-card>
+    <p>{{ i + 1 }}</p>
+    <div class="flex gap-4 mt-1">
+      <h3 class="w-full">{{ card.term }}</h3>
+      <p-divider layout="vertical" />
+      <h3 class="w-full">{{ card.definition }}</h3>
+    </div>
+  </p-card>
+  } }
 </div>

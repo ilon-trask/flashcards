@@ -3,9 +3,11 @@ import { InputTextModule } from 'primeng/inputtext';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { Router } from '@angular/router';
+import { DividerModule } from 'primeng/divider';
+
 @Component({
   selector: 'app-set',
-  imports: [CardModule, InputTextModule, ButtonModule],
+  imports: [CardModule, InputTextModule, ButtonModule, DividerModule],
   templateUrl: './set.html',
   styleUrl: './set.css',
 })

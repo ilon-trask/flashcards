@@ -1,14 +1,23 @@
 <div class="flex justify-between items-center">
   <h1>Your sets!</h1>
-  <p-button>Create new set</p-button>
+  <p-button (click)="makeVisible()">Create new set</p-button>
 </div>
 
 <div class="grid grid-cols-3 gap-4 mt-4">
-  @for (set of sets; track set.id) {
-  <p-card class="cursor-pointer" >
-    <h3>{{ set.title }}</h3>
-    <p-menu #menu [model]="items" [popup]="true" />
-    <p-button (click)="menu.toggle($event)" icon="pi pi-ellipsis-v" />
+  @for (set of sets(); track set.id; let i = $index) {
+  <p-card class="cursor-pointer" (click)="navigateToSet(set.id)">
+    <div class="flex justify-between items-center">
+      <h3>{{ set.title }}</h3>
+      <div>
+        <sets-menu [items]="items()[i]"></sets-menu>
+     </div>
+    </div>
   </p-card>
   }
 </div>
+<set-dialog
+  [(visible)]="visible"
+  [(data)]="data"
+  [(isEditing)]="isEditing"
+  [onSave]="onSave"
+></set-dialog>

@@ -1,0 +1,24 @@
+<p-dialog
+  header="{{ isEditing() ? ' Update' : 'Create' + ' set' }}"
+  [modal]="true"
+  [(visible)]="visible"
+  [style]="{ width: '25rem' }"
+>
+  <form (ngSubmit)="save()">
+    <p-floatlabel class="mt-5">
+      <input
+        pInputText
+        id="title"
+        [value]="data().title"
+        (input)="titleChange($event)"
+        class="flex-auto w-full"
+        autocomplete="off"
+      />
+      <label for="title">Title</label>
+    </p-floatlabel>
+    <div class="flex justify-end gap-2 mt-4">
+      <p-button label="Cancel" severity="secondary" (click)="cancel()" />
+      <p-button label="Save" type="submit" />
+    </div>
+  </form>
+</p-dialog>
