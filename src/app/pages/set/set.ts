@@ -50,6 +50,7 @@ export class Set {
     if (cards.length != 0) return;
     localStorage.setItem(CARD_LABEL, JSON.stringify(MOCK_CARDS));
     this.cards.set(MOCK_CARDS.filter((el) => el.setId === this.setId));
+    this.editCards.set(MOCK_CARDS.filter((el) => el.setId === this.setId));
   }
 
   cards = signal<Card[]>(
@@ -78,9 +79,13 @@ export class Set {
   }
   save = () => {
     console.log('save');
+    const cards = JSON.parse(localStorage.getItem(CARD_LABEL) || '[]');
+    const filteredCards = cards.filter((el: Card) => el.setId !== this.setId);
+    console.log('filter', filteredCards);
+    console.log('edit', this.editCards());
     this.cards.set(this.editCards());
     this.isEditing.set(false);
-    localStorage.setItem(CARD_LABEL, JSON.stringify(this.cards()));
+    localStorage.setItem(CARD_LABEL, JSON.stringify([...filteredCards, ...this.editCards()]));
   };
   cancel = () => {
     this.isEditing.set(false);
