@@ -5,7 +5,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { FloatLabel } from 'primeng/floatlabel';
 import { FormsModule } from '@angular/forms';
 
-export type Set = {
+export type SetType = {
   id: string;
   title: string;
 };
@@ -18,9 +18,9 @@ export type Set = {
 })
 export class SetDialog {
   visible = model(false);
-  data = model<Set>({ id: window.crypto.randomUUID(), title: '' });
+  data = model<SetType>({ id: window.crypto.randomUUID(), title: '' });
   isEditing = model(false);
-  onSave = input<(data: Set) => void>((data: Set) => {
+  onSave = input<(data: SetType) => void>((data: SetType) => {
     console.log('default');
   });
   titleChange(e: Event) {

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Set } from './set';
+import { SetType } from './set';
 
 describe('Set', () => {
-  let component: Set;
-  let fixture: ComponentFixture<Set>;
+  let component: SetType;
+  let fixture: ComponentFixture<SetType>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Set]
+      imports: [SetType]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Set);
+    fixture = TestBed.createComponent(SetType);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

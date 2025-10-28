@@ -1,16 +1,33 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DividerModule } from 'primeng/divider';
 import { FloatLabel } from 'primeng/floatlabel';
+import { SETS_LABEL } from '../sets/sets';
+import { SetType } from '../../components/set-dialog/set-dialog';
 
 export type Card = {
   term: string;
   definition: string;
   id: string;
+  setId: string;
 };
+
+export const CARD_LABEL = 'cards';
+
+export const MOCK_CARDS = [
+  { term: 'Card 1', definition: 'def 1', id: '1', setId: '1' },
+  { term: 'Card 2', definition: 'def 2', id: '2', setId: '1' },
+  { term: 'Card 3', definition: 'def 3', id: '3', setId: '1' },
+  { term: 'Card 1', definition: 'def 1', id: '1', setId: '2' },
+  { term: 'Card 2', definition: 'def 2', id: '2', setId: '2' },
+  { term: 'Card 3', definition: 'def 3', id: '3', setId: '2' },
+  { term: 'Card 1', definition: 'def 1', id: '1', setId: '3' },
+  { term: 'Card 2', definition: 'def 2', id: '2', setId: '3' },
+  { term: 'Card 3', definition: 'def 3', id: '3', setId: '3' },
+];
 
 @Component({
   selector: 'app-set',
@@ -22,20 +39,27 @@ export class Set {
   router = inject(Router);
   activatedRoute = inject(ActivatedRoute);
   isEditing = signal(false);
-  cards = signal<Card[]>([
-    { term: 'Card 1', definition: 'def 1', id: '1' },
-    { term: 'Card 1', definition: 'def 2', id: '2' },
-    { term: 'Card 1', definition: 'def 3', id: '3' },
-  ]);
-  set = (() => {
-    const sets = [
-      { title: 'Set 1', id: '1' },
-      { title: 'Set 2', id: '2' },
-      { title: 'Set 3', id: '3' },
-      { title: 'Set 4', id: '4' },
-    ];
+  setId = (() => {
     const id = this.activatedRoute.snapshot.paramMap.get('id');
-    const set = sets.find((s) => s.id === id);
+    if (!id) throw new Error('There is no such set');
+    return id;
+  })();
+
+  constructor() {
+    const cards = JSON.parse(localStorage.getItem(CARD_LABEL) || '[]');
+    if (cards.length != 0) return;
+    localStorage.setItem(CARD_LABEL, JSON.stringify(MOCK_CARDS));
+    this.cards.set(MOCK_CARDS.filter((el) => el.setId === this.setId));
+  }
+
+  cards = signal<Card[]>(
+    JSON.parse(localStorage.getItem(CARD_LABEL) || '[]').filter(
+      (el: Card) => el.setId === this.setId
+    )
+  );
+  set = (() => {
+    const sets = JSON.parse(localStorage.getItem(SETS_LABEL) || '[]') as SetType[];
+    const set = sets.find((s) => s.id === this.setId);
     if (!set) throw new Error('There is no such set');
     return set;
   })();
@@ -49,13 +73,14 @@ export class Set {
   addCard() {
     this.editCards.update((prev) => [
       ...prev,
-      { term: '', definition: '', id: window.crypto.randomUUID() },
+      { term: '', definition: '', id: window.crypto.randomUUID(), setId: this.setId },
     ]);
   }
   save = () => {
     console.log('save');
     this.cards.set(this.editCards());
     this.isEditing.set(false);
+    localStorage.setItem(CARD_LABEL, JSON.stringify(this.cards()));
   };
   cancel = () => {
     this.isEditing.set(false);

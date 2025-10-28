@@ -2,7 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-import { Card } from '../set/set';
+import { Card, CARD_LABEL } from '../set/set';
+import { SETS_LABEL } from '../sets/sets';
+import { SetType } from '../../components/set-dialog/set-dialog';
 
 @Component({
   selector: 'app-learn',
@@ -13,25 +15,20 @@ import { Card } from '../set/set';
 export class Learn {
   router = inject(Router);
   activatedRoute = inject(ActivatedRoute);
-  set = (() => {
-    const sets = [
-      { title: 'Set 1', id: '1' },
-      { title: 'Set 2', id: '2' },
-      { title: 'Set 3', id: '3' },
-      { title: 'Set 4', id: '4' },
-    ];
+  setId = (() => {
     const id = this.activatedRoute.snapshot.paramMap.get('id');
-    const set = sets.find((s) => s.id === id);
+    if (!id) throw new Error('There is no such set');
+    return id;
+  })();
+  set = (() => {
+    const sets = JSON.parse(localStorage.getItem(SETS_LABEL) || '[]') as SetType[];
+    const set = sets.find((s) => s.id === this.setId);
     if (!set) throw new Error('There is no such set');
     return set;
   })();
 
   index = signal(0);
-  cards = signal<Card[]>([
-    { term: 'Card 1', definition: 'def 1', id: '1' },
-    { term: 'Card 2', definition: 'def 2', id: '2' },
-    { term: 'Card 3', definition: 'def 3', id: '3' },
-  ]);
+  cards = signal<Card[]>(JSON.parse(localStorage.getItem(CARD_LABEL) || '[]'));
 
   useCards = signal(this.cards());
   count = signal({ know: 0, doNotKnow: 0 });
