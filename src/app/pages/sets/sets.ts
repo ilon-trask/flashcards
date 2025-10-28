@@ -44,7 +44,6 @@ export class Sets {
   isEditing = signal(false);
 
   onSave = (data: SetType) => {
-    console.log('save', data);
     if (this.isEditing()) {
       this.sets.update((prev) => [...prev.filter((s) => s.id !== data.id), data]);
       localStorage.setItem(SETS_LABEL, JSON.stringify(this.sets()));
@@ -64,7 +63,6 @@ export class Sets {
         icon: 'pi pi-pencil',
         command: (e: MenuItemCommandEvent) => {
           e.originalEvent?.stopPropagation();
-          console.log('test', el.id);
           this.isEditing.set(true);
           this.visible.set(true);
           this.data = this.sets().find((s) => s.id === el.id)!;
@@ -84,7 +82,6 @@ export class Sets {
   );
 
   navigateToSet(id: string) {
-    console.log(id);
     this.router.navigate(['set', id]);
   }
 

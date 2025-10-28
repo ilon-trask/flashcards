@@ -78,11 +78,8 @@ export class Set {
     ]);
   }
   save = () => {
-    console.log('save');
     const cards = JSON.parse(localStorage.getItem(CARD_LABEL) || '[]');
     const filteredCards = cards.filter((el: Card) => el.setId !== this.setId);
-    console.log('filter', filteredCards);
-    console.log('edit', this.editCards());
     this.cards.set(this.editCards());
     this.isEditing.set(false);
     localStorage.setItem(CARD_LABEL, JSON.stringify([...filteredCards, ...this.editCards()]));
