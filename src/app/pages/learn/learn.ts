@@ -28,7 +28,11 @@ export class Learn {
   })();
 
   index = signal(0);
-  cards = signal<Card[]>(JSON.parse(localStorage.getItem(CARD_LABEL) || '[]'));
+  cards = signal<Card[]>(
+    JSON.parse(localStorage.getItem(CARD_LABEL) || '[]').filter(
+      (el: Card) => el.setId === this.setId
+    )
+  );
 
   useCards = signal(this.cards());
   count = signal({ know: 0, doNotKnow: 0 });
