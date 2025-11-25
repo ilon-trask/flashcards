@@ -1,9 +1,9 @@
 <div class="flex justify-between items-center">
   <p-button (click)="router.navigate(['sets'])">back</p-button>
-  <p>{{set.title}}</p>
+  <p>{{ set.title }}</p>
   <div class="flex gap-2">
     @if (isEditing()){
-      <p-button (click)="cancel()">Cancel</p-button>
+    <p-button (click)="cancel()">Cancel</p-button>
     <p-button (click)="save()">Save</p-button>
     }@else{
     <p-button (click)="isEditing.set(true)">Edit</p-button>
@@ -15,7 +15,7 @@
   @if (isEditing()) { @for (card of editCards(); track card.id; let i = $index) {
   <p-card>
     <p>{{ i + 1 }}</p>
-    <div class="flex gap-4 mt-1">
+    <div class="flex items-center gap-4 mt-1">
       <p-floatlabel class="w-full">
         <input
           class="w-full"
@@ -36,6 +36,7 @@
         />
         <label for="definition">Definition</label>
       </p-floatlabel>
+      <i class="pi pi-trash cursor-pointer text-red-500" (click)="removeCard(card.id)"></i>
     </div>
   </p-card>
   }

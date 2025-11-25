@@ -35,6 +35,7 @@ export const MOCK_CARDS = [
   templateUrl: './set.html',
   styleUrl: './set.css',
 })
+
 export class Set {
   router = inject(Router);
   activatedRoute = inject(ActivatedRoute);
@@ -88,4 +89,7 @@ export class Set {
     this.isEditing.set(false);
     this.editCards.set(this.cards());
   };
+  removeCard(cardId:string){
+    this.editCards.update((prev) => prev.filter((el) => el.id !== cardId));
+  }
 }
