@@ -7,7 +7,7 @@
     <p-button (click)="save()">Save</p-button>
     }@else{
     <p-button (click)="isEditing.set(true)">Edit</p-button>
-    <p-button (click)="router.navigate(['set', '2', 'learn'])">Learn</p-button>
+    <p-button (click)="router.navigate(['set', this.setId, 'learn'])">Learn</p-button>
     }
   </div>
 </div>
